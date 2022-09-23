@@ -1,6 +1,4 @@
-# Setup
-
-## Introduction
+# Introduction
 Addon Packs are similar to Resource- & Data Packs in terms of folder structure.
 The main difference is that addon packs (which are located in the `addonpacks` folder within your minecraft directory)
 can also load Resource- & Data Packs!
@@ -16,8 +14,8 @@ re-/loaded!
 Using addon packs you can create global data & resource packs that will apply to all worlds and can not be disabled. This wiki will not cover how to create vanilla content (like crafting recipes) though, there are lots of tutorials and tools already that can help you.
 
 
-## Setup the Pack
-Create a folder (or zip file) in your `addonpacks folder`. The first thing you will need to add is a `pack.mcmeta` file, structured like this:
+# Pack Setup
+Create a folder (or zip file) in your `addonpacks` folder. The first thing you will need to add is a `pack.mcmeta` file inside it, structured like this:
 
 ```json
 {
@@ -36,7 +34,7 @@ Create a folder (or zip file) in your `addonpacks folder`. The first thing you w
 
 `pack_format` is for Minecraft to know if the pack suits the current resource pack format, more on that [here](https://minecraft.fandom.com/wiki/Pack_format).
 
-`version` is also very important when it comes to other packs depending on your packs. Which each release you should increase this number. I would suggest [Forge](https://forge.gemwire.uk/wiki/Semantic_Versioning)'s convention of how to structure the version number.
+`version` is also very important when it comes to other packs depending on your packs. Witj each release you should increase this number. I would suggest [Forge](https://forge.gemwire.uk/wiki/Semantic_Versioning)'s convention of how to structure the version number.
 
 ## Dependencies (optional)
 Sometimes you want to use features of extra mods or even addon packs within your own one. To make sure the end-user has those installed and does not run into any issues, you can add dependencies into your `pack.mcmeta`.
@@ -52,7 +50,7 @@ Sometimes you want to use features of extra mods or even addon packs within your
   "dependencies": {
     "common": {
       "minecraft": ">=1.18",
-      "palladium": ">=4.0.0-Pre23",
+      "palladium": ">=4.0.0.0",
       "pack:another_awesome_pack": ">=1.0.2"
     },
     "forge": {
