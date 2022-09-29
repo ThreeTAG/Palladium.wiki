@@ -94,6 +94,8 @@ Of course you don't need to use that all the 3 settings if you just have the tex
 
 # Advanced: Dynamic Textures
 
+### Texture Variables
+
 Textures can be heavily modified and become animated using this system.
 So let's cover texture transformers and texture variables. The `texture` field you have seen earlier here, is a primitive json element. It's just that one path. So let's turn it into a json object! I will leave out the other settings shown in the previous example.
 ```json
@@ -126,6 +128,10 @@ Now we get the data from the entity (which has this layer rendered on it) whethe
 }
 ```
 ...will look for `namespace:textures/models/example_texture.png` (since I gave `false_value` an empty string) and `namespace:textures/models/example_texture_crouching.png`.
+
+All texture variables can be found here: **_coming soon_**
+
+### Texture Transformers
 
 There are also ways to let the game modify your texture. Those are called "texture transformers". So let's add an overlay on top of our current texture:
 
@@ -173,6 +179,10 @@ Now this will put the texture specified in `overlay` on top of our `base` textur
 
 This change would make the game look for different overlays to put on your base texture, depending on if your entity is crouching or not.
 
-You can add as many variables and transformers as you want. In the case of transformers, the order is important for the result. It will go through each from the to the end and modify the texture in that order.
+All texture transformers can be found here: **_coming soon_**
+
+
+
+You can add as many variables and transformers as you want. In the case of transformers, the order is important for the result. It will go through each from the start to the end and modify the texture in that order.
 
 All that might seem complicated at first, but once you understand how it works you should be able to get pretty complex with this. Feel free to suggest any texture transformers and texture variables on issue tracker here if you need any for your dynamic render layer texture.
