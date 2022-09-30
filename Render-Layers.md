@@ -4,13 +4,13 @@ Before you start, you need to know how model layers and model types work.
 The "model type" defines what bones the model has. By default, a render layer will use the basic `minecraft:humanoid`
 type. This one requires all the bones a basic player (or any humanoid creature) has: `head`, `hat`, `body`, `right_arm`
 , `left_arm`, `right_leg`, `left_leg`.
-This is very important when create your own model layer! Model layers define the properties of each bone, like the cubes
+This is very important when creating your own model layer! Model layers define the properties of each bone, like the cubes
 inside them, rotation, texture UV, etc.
 Inside BlockBench you need to make sure that ALL of those bones exist as folders, even if you plan to keep them empty!
 
 ![Inside BlockBench](https://i.imgur.com/SMVqxSn.png)
 
-Model layer files are generally located as `<Name of the layer>/>entity type>.json`, so when you are done modelling save
+Model layer files are generally located as `<Name of the layer>/<entity type>.json`, so when you are done modelling save
 your model layer file inside your pack in a path similar to this:
 `assets/namespace/models/entity/layer_name/humanoid.json`
 This will make your model layer available as `namespace:humanoid#layer_name`.
@@ -18,6 +18,8 @@ This will make your model layer available as `namespace:humanoid#layer_name`.
 If you want to make model layers for other types of minecraft entities, you can simply import their model layer jsons
 inside BlockBench and check their bones/modify it directly. All models used in the game are exported
 to `mods/documentation/palladium/models`.
+
+You can also use this system to override the model layers of entities and change their appearance with resource packs!
 
 # Creating a Render Layer
 
@@ -42,7 +44,7 @@ If you want to make your layer glow, you can also change the render type:
 }
 ```
 
-Easy as that!
+Easy as that! Your render layer files goes into `assets/<namespace>/render_layers/<your render layer>.json`
 
 # Compound Render Layer
 
