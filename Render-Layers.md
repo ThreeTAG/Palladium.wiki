@@ -12,7 +12,7 @@ Inside BlockBench you need to make sure that ALL of those bones exist as folders
 
 Model layer files are generally located as `<Name of the layer>/<entity type>.json`, so when you are done modelling save
 your model layer file inside your pack in a path similar to this:
-`assets/namespace/models/entity/layer_name/humanoid.json`
+`assets/namespace/palladium/model_layers/layer_name/humanoid.json`
 This will make your model layer available as `namespace:humanoid#layer_name`.
 
 If you want to make model layers for other types of minecraft entities, you can simply import their model layer jsons
@@ -44,7 +44,7 @@ If you want to make your layer glow, you can also change the render type:
 }
 ```
 
-Easy as that! Your render layer files goes into `assets/<namespace>/render_layers/<your render layer>.json`
+Easy as that! Your render layer files goes into `assets/<namespace>/palladium/render_layers/<your render layer>.json`
 
 # Compound Render Layer
 
@@ -68,6 +68,8 @@ If you want to define **multiple** render layers in **one** file, you can use th
   ]
 }
 ```
+
+
 
 # Advanced: Skin Typed Models/Textures
 
