@@ -8,7 +8,7 @@
 **Basics**
 * [Powers](Powers)
 * [Render Layers](Render-Layers)
-* [Loot Tables](Loot-Table-Modifications)
+* [Loot Table Modifications](Loot-Table-Modifications)
 * [Custom Villager Professions](Custom-Villager-Professions)
 
 **KubeJS Scripts**
