@@ -1,97 +1,71 @@
 Using KubeJS you can also animate the player model itself.
 
-# Animating the player model parts
+To get started you create a client-side script (`assets/<namespace>/kubejs_scripts/<name>.js`) and subscribe to the event for registering animations:
+
 ```js
-// Register custom animations
 PalladiumEvents.registerAnimations((event) => {
-    event.register('test/ability_test', 10, (entity) => {
-        // Handling for defining when the ability is active
-        return entity.isCrouching();
-    }).animate(
-        (model, entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, partialTicks) => {
-            model.rightArm.xRot = 1.57;
-        }
-    );
-});
-```
-This will set the right arm's x-rotation to 90°. Setting rotation of model parts directly takes in [radian instead of degrees](https://www.rapidtables.com/convert/number/degrees-to-radians.html).
-
-
-If you use an interpolated integer ability, you can even make a smooth transition to rotation:
-```js
-// Register custom animations
-PalladiumEvents.registerAnimations((event) => {
-    event.register('test/ability_test', 10, (entity) => {
-        // Handling for defining when the ability is active
-        return animationUtil.smooth(getAbility(entity, partialTicks)) > 0.0;
-    }).animate(
-        (model, entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, partialTicks) => {
-            const progress = animationUtil.smooth(getAbility(entity, partialTicks));
-            model.rightArm.xRot = 1.57 * progress;
-        }
-    );
-});
-
-// Helper function to easily get the animation progress of the player (if the ability is existent)
-function getAbility(entity, partialTicks) {
-    // gets the ability, arguments: <entity>, <power ID>, <ability key used in the json>
-    // see: data/test/powers/kubejs_animation_test.json
-    const ability = abilityUtil.getEntry(entity, 'test:kubejs_animation_test', 'toggle_animation');
-
-    // if it exists
-    if (ability) {
-        // get the 'value' property of the ability which stores the timer, and divide it by our max value. This will return a float value from 0.0 to 1.0 representing the state of the animation
-        // lerp function here is used to create a perfect smooth animation for the inbetween tick frames
-        return lerp(ability.getPropertyByName('prev_value'), ability.getPropertyByName('value'), partialTicks) / ability.getPropertyByName('max_value');
-    } else {
-        // just return 0
-        return 0.0;
-    }
-}
-
-function lerp(value1, value2, amount) {
-    amount = amount < 0 ? 0 : amount;
-    amount = amount > 1 ? 1 : amount;
-    return value1 + (value2 - value1) * amount;
-}
-```
-
-
-# First Person Animations
-Rotating your arm in first person works quite differently:
-```js
-// Register custom animations
-PalladiumEvents.registerAnimations((event) => {
-    event.register('test/ability_test', 10, (entity) => {
-        // Handling for defining when the ability is active
-        return entity.isCrouching();
-    }).animate(
-        (model, entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, partialTicks) => {
-            // your animation stuff
-        }
-    ).animateFirstPerson((poseStack, player, isRightArm, partialTicks) => {
-        poseStack.rotateX(10.0);
+    event.register('test/ability_test', 10, (builder) => {
+        // animation part
     });
 });
 ```
-You can use `rotateX`/`rotateY`/`rotateZ` on the `poseStack` to rotate the arm, or even use `.translate(x, y, z)` to move the arm around. The rotate functions use degrees here however.
+
+In the `register` function you specificy the ID, the priority, and then a function for animating, which just needs a `builder` parameter.
 
 
-# Rotating/moving/scaling the player model
-You can also tweak the entire player rendering:
+
+Let's animate the right arm when the player is crouching. **You should wrap every animation in an `if` to make it dependent on something!**
+In the animation part (look above) you can write this to get a player part:
 ```js
-// Register custom animations
+if (builder.getPlayer().isCrouching()) {
+    builder.get('right_arm');
+}
+```
+With this function you get access to the player's arm and can modify it. To rotate it to a certain angle, we can do this:
+```js
+if (builder.getPlayer().isCrouching()) {
+    builder.get('right_arm').rotationXDegrees(90);
+}
+```
+This will rotate the right arm by 90 degrees.  
+
+This will happen instantly though. If you want to progress this animation over time, we need an animation timer ability. Let's say you have named an animation timer ability 'animation' in a 'test:kubejs_animation' power, your script can now look like this:
+```js
+const progress = animationUtil.getAnimationTimerAbilityValue(builder.getPlayer(), 'test:kubejs_animation', 'animation', builder.getPartialTicks());
+if (progress > 0.0) {
+    builder.get('right_arm').rotationXDegrees(90).multiplier(progress);
+}
+```
+With this we are also now having the animation depend on that timer, and not on the crouching anymore. The `animationUtil.getAnimationTimerAbilityValue` function gives you a number from 0.0 to 1.0. This is then used in `multiplier` to make the animation happen.
+
+This animation however is pretty linear and unnatural. There are various methods to "ease" this animation out. You can see them all [here](https://easings.net/). Let's say we want to use the "easeInOutCubic" from there in our animation, we remove the "ease" part of that name and use it like this:
+```js
+const progress = animationUtil.getAnimationTimerAbilityValue(builder.getPlayer(), 'test:kubejs_animation', 'animation', builder.getPartialTicks());
+if (progress > 0.0) {
+    builder.get('right_arm').rotationXDegrees(90).animate('InOutCubic', progress);
+}
+```
+This will make our animation nice and smooth!
+
+That's basically it. This example only showed how to rotate the X axis, but here are all the functions you can use:  
+`rotateX` / `rotateY` / `rotateZ` (use radians)  
+`rotateXDegrees` / `rotateYDegrees` / `rotateZDegrees` (use degrees)  
+`translateX` / `translateY` / `translateZ`  
+`scale` / `scaleX` / `scaleY` / `scaleZ`  
+
+And here are all the body parts you can access:
+`head`, `chest`, `right_arm`, `left_arm`, `right_leg`, `left_leg`, `body` (last one is able to rotate/scale/move the entire player model)
+
+# First-Person-Specific Animations
+If you want to have the animation in first-person be more specific, or even not appear at all, there are some functions you can use:
+```js
 PalladiumEvents.registerAnimations((event) => {
-    event.register('test/ability_test', 10, (entity) => {
-        // Handling for defining when the ability is active
-        return entity.isCrouching();
-    }).animate(
-        (model, entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, partialTicks) => {
-            // your animation stuff
+    event.register('test/ability_test', 10, (builder) => {
+        if (builder.isFirstPerson()) {
+            // do first-person animations
+        } else {
+            // do third-person animations
         }
-    ).rotations((playerRenderer, player, oseStack, geInTicks, rotationYaw, partialTicks) => {
-        poseStack.rotateX(10.0);
     });
 });
 ```
-You can use `rotateX`/`rotateY`/`rotateZ` on the `poseStack` to rotate the player, or even use `.translate(x, y, z)` to move the player around. The rotate functions use degrees here however.
