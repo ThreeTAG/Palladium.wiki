@@ -24,7 +24,7 @@ if (builder.getPlayer().isCrouching()) {
 With this function you get access to the player's arm and can modify it. To rotate it to a certain angle, we can do this:
 ```js
 if (builder.getPlayer().isCrouching()) {
-    builder.get('right_arm').rotationXDegrees(90);
+    builder.get('right_arm').rotateXDegrees(90);
 }
 ```
 This will rotate the right arm by 90 degrees.  
@@ -33,7 +33,7 @@ This will happen instantly though. If you want to progress this animation over t
 ```js
 const progress = animationUtil.getAnimationTimerAbilityValue(builder.getPlayer(), 'test:kubejs_animation', 'animation', builder.getPartialTicks());
 if (progress > 0.0) {
-    builder.get('right_arm').rotationXDegrees(90).multiplier(progress);
+    builder.get('right_arm').rotateXDegrees(90).multiplier(progress);
 }
 ```
 With this we are also now having the animation depend on that timer, and not on the crouching anymore. The `animationUtil.getAnimationTimerAbilityValue` function gives you a number from 0.0 to 1.0. This is then used in `multiplier` to make the animation happen.
@@ -42,7 +42,7 @@ This animation however is pretty linear and unnatural. There are various methods
 ```js
 const progress = animationUtil.getAnimationTimerAbilityValue(builder.getPlayer(), 'test:kubejs_animation', 'animation', builder.getPartialTicks());
 if (progress > 0.0) {
-    builder.get('right_arm').rotationXDegrees(90).animate('InOutCubic', progress);
+    builder.get('right_arm').rotateXDegrees(90).animate('InOutCubic', progress);
 }
 ```
 This will make our animation nice and smooth!
