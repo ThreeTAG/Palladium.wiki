@@ -190,3 +190,18 @@ All texture transformers can be found here: **_coming soon_**
 You can add as many variables and transformers as you want. In the case of transformers, the order is important for the result. It will go through each from the start to the end and modify the texture in that order.
 
 All that might seem complicated at first, but once you understand how it works you should be able to get pretty complex with this. Feel free to suggest any texture transformers and texture variables on issue tracker here if you need any for your dynamic render layer texture.
+
+
+# Advanced: Using the entity's texture
+
+You can also use the entity's own texture on a model by you. Simply use this:
+```json
+"texture": "#entity"
+```
+If you don't want the overriden texture (by skin change abilities) and just the original/base one, use this:
+```json
+"texture": {
+    "type": "palladium:entity",
+    "ignore_skin_change": true
+}
+```
