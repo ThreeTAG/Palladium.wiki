@@ -4,10 +4,14 @@
 [Getting Started](Getting-Started)
 
 **Basics**
+* [Custom Blocks](Custom-Blocks)
 * [Powers](Powers)
 * [Render Layers](Render-Layers)
 * [Loot Table Modifications](Loot-Table-Modifications)
 * [Custom Villager Professions](Custom-Villager-Professions)
+
+**Mod Compability**
+* [GeckoLib Render Layer](GeckoLib-Render-Layer)
 
 **KubeJS Scripts**
 * [Basics](Scripts-Basics)
