@@ -9,6 +9,7 @@
 * [Render Layers](Render-Layers)
 * [Loot Table Modifications](Loot-Table-Modifications)
 * [Custom Villager Professions](Custom-Villager-Professions)
+* [Commands and Selectors](Commands-and-Selectors)
 
 **Mod Compability**
 * [GeckoLib Render Layer](GeckoLib-Render-Layer)
