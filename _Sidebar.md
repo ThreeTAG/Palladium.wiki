@@ -1,14 +1,18 @@
 <p align="center"><img src="https://raw.githubusercontent.com/ThreeTAG/Palladium/1.19/forge/src/main/resources/palladium_banner.png" width="250" title="Palladium Banner"></p>
 <hr>
 
-[Getting Started](Getting-Started)
-
 **Basics**
+* [Getting Started](Getting-Started)
+
+**Pack Content**
 * [Custom Blocks](Custom-Blocks)
 * [Powers](Powers)
 * [Render Layers](Render-Layers)
 * [Loot Table Modifications](Loot-Table-Modifications)
 * [Custom Villager Professions](Custom-Villager-Professions)
+
+**Utilities**
+* [New Attributes](New-Attributes)
 * [Commands and Selectors](Commands-and-Selectors)
 
 **Mod Compability**
