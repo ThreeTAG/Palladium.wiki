@@ -33,3 +33,16 @@ Checks if a specific ability entry is unlocked
 
 `isEnabled(LivingEntity entity, ResourceLocation powerId, String abilityKey)`  
 Checks if a specific ability entry is enabled
+
+`hasPower(LivingEntity entity, ResourceLocation powerId)`  
+Checks if the entity has that power (can be superpower or power of any source)
+
+# AnimationUtil
+`getAnimationTimerAbilityValue(LivingEntity entity, ResourceLocation powerId, String abilityKey, float partialTicks)`  
+Gives you the animation progress of the given ability, a float ranging from 0.0 to 1.0
+
+`getAnimationTimerAbilityValue(LivingEntity entity, ResourceLocation powerId, String abilityKey, float partialTicks, float start, float end)`  
+Gives you the animation progress of the given ability, a float ranging from 0.0 to 1.0. BUT you can determines which part of the progress you want to look at. If the animation ability goes up to 30, and you only want to see the progress of between 10 and 20 you can use this function.
+
+`getInbetweenProgress(float progress, float startingPoint, float endPoint)`  
+Calculcates the progress of a bigger number, given from two points. If `progress` is a float that goes up to 30, and you want to see how far the number is from 10-20, you can use the other 2 parameters to determine that.
