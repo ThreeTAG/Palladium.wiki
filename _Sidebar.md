@@ -5,6 +5,7 @@
 * [Getting Started](Getting-Started)
 
 **Pack Content**
+* [Custom Items](Custom-Items)
 * [Custom Blocks](Custom-Blocks)
 * [Powers](Powers)
 * [Render Layers](Render-Layers)
