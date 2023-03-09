@@ -18,6 +18,7 @@
 
 **Mod Compability**
 * [GeckoLib Render Layer](GeckoLib-Render-Layer)
+* [Adding Curios Slots](Adding-Curios-Slots)
 
 **KubeJS Scripts**
 * [Basics](Scripts-Basics)
