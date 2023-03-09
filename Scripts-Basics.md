@@ -2,9 +2,9 @@ Scripts are not a part of Palladium but rather a part of KubeJS. Palladium adds 
 
 | Script Types | Reload Method                         | Content                                                     | Folder Structure                    |
 |--------------|---------------------------------------|-------------------------------------------------------------|-------------------------------------|
-| Client       | Pressing F3+T                         | * Custom Animations<br>* Custom GUI/HUD                     | `assets/<namespace>/kubejs_scripts` |
-| Server/World | Running `/reload`                     | * Manipulate Entities<br>* Player Events                    | `data/<namespace>/kubejs_scripts`   |
-| Startup      | None. Loads once when the game starts | * Custom Abilities<br>* Custom Conditions<br>* Console Logs | `addon/<namespace>/kubejs_scripts`  |
+| Client       | Pressing F3+T                         | * Custom Animations<br>* Custom HUDs                     | `assets/<namespace>/kubejs_scripts` |
+| Server/World | Running `/reload`                     | * e.g. Manipulate Entities<br>* Player/Entity Events                    | `data/<namespace>/kubejs_scripts`   |
+| Startup      | None. Loads once when the game starts | * Custom Abilities<br>* Custom Conditions | `addon/<namespace>/kubejs_scripts`  |
 
 ## Example 
 Here's an example of what you can do with KubeJS scripts. If you would like to learn more, I recommend checking out their [wiki v1](https://mods.latvian.dev/books/kubejs) and [wiki v2](https://kubejs.com/wiki/).
