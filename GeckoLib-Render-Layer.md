@@ -19,16 +19,21 @@ To get started create a render layer like this:
 
 
 # Adding animations
-You can add looping animations for render layers. In BlockBench name the animation on the right `animation.render_layer.loop`. After saving the animation file, your render layer file can look like this:
+You can also make use of GeckoLib's animation system to animate certain new added parts of your model. There are two ways of doing so: If you want to start an animation at a given time, use a power and use the `geckolib3:render_layer_animation` ability! If you want to add a looping one, you have to further define an animation controller. An animation controller holds an animation. Only one at a time! So if you want to have multiple animations at the same time, you'll have to make use of this too. The "initial_animation" part here is what defines what animation will be started with. If your animation is set to loop, this will of course loop forever.
 ```json
 {
   "type": "geckolib3:default",
   "model": "test:geo/gecko_model_test.geo.json",
   "texture": "test:textures/models/gecko_model_test.png",
-  "animation": "test:animations/gecko_model_test.animation.json"
+  "animation_file": "test:animations/gecko_model_test.animation.json",
+  "animation_controllers": [
+    {
+      "name": "looping",
+      "initial_animation": "animation.model.loop"
+    }
+  ]
 }
 ```
-You can also define the animation name if you don't want to use `animation.render_layer.loop`. Simply add `animation_name` into this json and give it the name you want.
 
 
 # Defining custom bone names
@@ -38,8 +43,13 @@ If you don't want to use the pre-defined bone names mentioned in the first step,
   "type": "geckolib3:default",
   "model": "test:geo/gecko_model_test.geo.json",
   "texture": "test:textures/models/gecko_model_test.png",
-  "animation": "test:animations/gecko_model_test.animation.json",
-  "animation_name": "animation.model.loop",
+  "animation_file": "test:animations/gecko_model_test.animation.json",
+  "animation_controllers": [
+    {
+      "name": "looping",
+      "initial_animation": "animation.model.loop"
+    }
+  ],
   "bones": {
     "head": "armorHead",
     "body": "armorBody",
