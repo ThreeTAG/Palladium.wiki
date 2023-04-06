@@ -7,6 +7,7 @@
 **Pack Content**
 * [Custom Items](Custom-Items)
 * [Custom Blocks](Custom-Blocks)
+* [Custom Particles](Custom-Particles)
 * [Powers](Powers)
 * [Render Layers](Render-Layers)
 * [Loot Table Modifications](Loot-Table-Modifications)
