@@ -9,6 +9,7 @@
 * [Custom Blocks](Custom-Blocks)
 * [Custom Particles](Custom-Particles)
 * [Powers](Powers)
+* [Assigning Powers to Items](Assigning-Powers-to-Items)
 * [Render Layers](Render-Layers)
 * [Loot Table Modifications](Loot-Table-Modifications)
 * [Custom Villager Professions](Custom-Villager-Professions)
