@@ -27,7 +27,6 @@ After all that, you can finally create a proper render layer, a basic setup can 
 
 ```json
 {
-  "model_type": "minecraft:humanoid",
   "model_layer": "namespace:humanoid#layer_name",
   "texture": "namespace:textures/models/example_texture.png"
 }
@@ -37,7 +36,6 @@ If you want to make your layer glow, you can also change the render type:
 
 ```json
 {
-  "model_type": "minecraft:humanoid",
   "model_layer": "namespace:humanoid#layer_name",
   "texture": "namespace:textures/models/example_texture.png",
   "render_type": "glow"
@@ -55,12 +53,10 @@ If you want to define **multiple** render layers in **one** file, you can use th
   "type": "palladium:compound",
   "layers": [
     {
-      "model_type": "minecraft:humanoid",
       "model_layer": "namespace:humanoid#layer_1_name",
       "texture": "namespace:textures/models/example_texture_1.png"
     },
     {
-      "model_type": "minecraft:humanoid",
       "model_layer": "namespace:humanoid#layer_2_name",
       "texture": "namespace:textures/models/example_texture_2.png",
       "render_type": "glow"
@@ -78,10 +74,6 @@ both skin types. For that you can make models and texture depend on the skin typ
 
 ```json
 {
-  "model_type": {
-    "normal": "minecraft:humanoid",
-    "slim": "minecraft:player"
-  },
   "model_layer": {
     "normal": "namespace:humanoid#layer_name",
     "slim": "namespace:humanoid#layer_name_slim"
@@ -98,99 +90,23 @@ Of course you don't need to use that all the 3 settings if you just have the tex
 
 # Advanced: Dynamic Textures
 
-### Texture Variables
-
-Textures can be heavily modified and become animated using this system.
-So let's cover texture transformers and texture variables. The `texture` field you have seen earlier here, is a primitive json element. It's just that one path. So let's turn it into a json object! I will leave out the other settings shown in the previous example.
+You can use any [dynamic texture](Dynamic-Textures) you have created by referencing it with `#`, but you can also define it directly in this render layer file:
 ```json
-"texture": {
-    "base": "namespace:textures/models/example_texture.png"
-}
-```
-This would basically result in the same texture as before. The `base` setting is the texture we'll always start with when the game starts to produce this texture. There are those things called "texture variables". They allow you to get input from the entity and use it in your texture path. Let's use Palladium's variable for crouching:
-```json
-"texture": {
-    "base": "namespace:textures/models/example_texture_#CROUCHING.png",
-    "variables": {
-        "CROUCHING": {
-            "type": "palladium:crouching"
-        }
-    }
-}
-```
-Now we get the data from the entity (which has this layer rendered on it) whether it's crouching or not. The `CROUCHING` key I used there is the one you can use in the texture path starting with a `#`. Depending on the entity, the game will now look for `namespace:textures/models/example_texture_true.png` or `namespace:textures/models/example_texture_false.png`. If you don't want to add that true/false-suffix, the `palladium:crouching` variable has extra settings which allow you to specify what the suffixes both cases would be. So this:
-```json
-"texture": {
+{
+  "model_type": "minecraft:humanoid",
+  "model_layer": "namespace:humanoid#layer_name",
+  "texture": {
     "base": "namespace:textures/models/example_texture#CROUCHING.png",
     "variables": {
-        "CROUCHING": {
-            "type": "palladium:crouching",
-            "true_value": "_crouching",
-            "false_value": ""
-        }
-    }
-}
-```
-...will look for `namespace:textures/models/example_texture.png` (since I gave `false_value` an empty string) and `namespace:textures/models/example_texture_crouching.png`.
-
-All texture variables can be found here: **_coming soon_**
-
-### Texture Transformers
-
-There are also ways to let the game modify your texture. Those are called "texture transformers". So let's add an overlay on top of our current texture:
-
-```json
-"texture": {
-    "base": "namespace:textures/models/example_texture#CROUCHING.png",
-    "variables": {
-        "CROUCHING": {
-            "type": "palladium:crouching",
-            "true_value": "_crouching",
-            "false_value": ""
-        }
-    },
-    "transformers": [
-      {
-        "type": "palladium:overlay",
-        "overlay": "namespace:textures/models/example_overlay.png"
+      "CROUCHING": {
+        "type": "palladium:crouching",
+        "true_value": "_crouching",
+        "false_value": ""
       }
-    ],
-    "output": "namespace:textures/models/example_texture#CROUCHING_overlayed.png"
+    }
+  }
 }
 ```
-
-Now this will put the texture specified in `overlay` on top of our `base` texture. BUT once you apply transformers to your texture, you will need to add a `output` path. This will be the path the game will save the modified texture under. You actually won't find any modified texture file anywhere, this will just be the key it will be saved under in the memory while the game is active. You can see how I used the texture variable `#CROUCHING` in there. This is necessary, otherwise it will save all modified textures under the same key, which basically means that there will only be one texture in the end. And just as you can use texture variables in `output`, you can also use them in the transformers:
-
-```json
-"texture": {
-    "base": "namespace:textures/models/example_texture#CROUCHING.png",
-    "variables": {
-        "CROUCHING": {
-            "type": "palladium:crouching",
-            "true_value": "_crouching",
-            "false_value": ""
-        }
-    },
-    "transformers": [
-      {
-        "type": "palladium:overlay",
-        "overlay": "namespace:textures/models/example_overlay#CROUCHING.png"
-      }
-    ],
-    "output": "namespace:textures/models/example_texture#CROUCHING_overlayed.png"
-}
-```
-
-This change would make the game look for different overlays to put on your base texture, depending on if your entity is crouching or not.
-
-All texture transformers can be found here: **_coming soon_**
-
-
-
-You can add as many variables and transformers as you want. In the case of transformers, the order is important for the result. It will go through each from the start to the end and modify the texture in that order.
-
-All that might seem complicated at first, but once you understand how it works you should be able to get pretty complex with this. Feel free to suggest any texture transformers and texture variables on issue tracker here if you need any for your dynamic render layer texture.
-
 
 # Advanced: Using the entity's texture
 

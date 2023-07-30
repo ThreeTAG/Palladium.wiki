@@ -11,6 +11,8 @@
 * [Powers](Powers)
 * [Assigning Powers to Items](Assigning-Powers-to-Items)
 * [Render Layers](Render-Layers)
+* [Dynamic Textures](Dynamic-Textures)
+* [Armor Renderers](Armor-Renderers)
 * [Loot Table Modifications](Loot-Table-Modifications)
 * [Custom Villager Professions](Custom-Villager-Professions)
 * [Dealing with Scoreboard Scores](Dealing-with-Scoreboard-Scores)
