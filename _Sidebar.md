@@ -13,6 +13,7 @@
 * [Render Layers](Render-Layers)
 * [Loot Table Modifications](Loot-Table-Modifications)
 * [Custom Villager Professions](Custom-Villager-Professions)
+* [Dealing with Scoreboard Scores](Dealing-with-Scoreboard-Scores)
 
 **Utilities**
 * [New Attributes](New-Attributes)
