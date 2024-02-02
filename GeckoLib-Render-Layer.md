@@ -8,7 +8,7 @@ For a basic understanding of how modelling for GeckoLib works, read their [wiki]
 To get started create a render layer like this:
 ```json
 {
-  "type": "geckolib3:default",
+  "type": "geckolib:default",
   "model": "test:geo/gecko_model_test.geo.json",
   "texture": "test:textures/models/gecko_model_test.png"
 }
@@ -60,7 +60,7 @@ If you were to use this example json, you would need to use `test_trigger` as th
 If you don't want to use the pre-defined bone names mentioned in the first step, you can tell the render layer to use custom ones like this:
 ```json
 {
-  "type": "geckolib3:default",
+  "type": "geckolib:default",
   "model": "test:geo/gecko_model_test.geo.json",
   "texture": "test:textures/models/gecko_model_test.png",
   "animation_file": "test:animations/gecko_model_test.animation.json",
