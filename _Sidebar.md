@@ -10,6 +10,7 @@
 * [Custom Particles](Custom-Particles)
 * [Powers](Powers)
 * [Assigning Powers to Items](Assigning-Powers-to-Items)
+* [Energy Bars](Energy-Bars)
 * [Render Layers](Render-Layers)
 * [Dynamic Textures](Dynamic-Textures)
 * [Armor Renderers](Armor-Renderers)
