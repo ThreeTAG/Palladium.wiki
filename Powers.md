@@ -10,6 +10,7 @@ A basic, ability-less setup should look like this:
   "name": "Test Power",
   "background": "minecraft:textures/block/red_wool.png",
   "icon": "minecraft:apple"
+  "gui_display_type": "list"
 }
 ```
 
@@ -18,6 +19,8 @@ A basic, ability-less setup should look like this:
 `background` is the path to a 16x16 texture that will be used as the background in the abilities screen.
 
 `icon` is self-explanatory. You can either use an item from the game as shown, but also an own texture (e.g. `"icon": "mypack:textures/icon/example_power.png"`).
+
+`gui_display_type` *(optional)* can be used to change how the power is display in the powers screen. Can be either "list" for a list, or "tree" for a skill-tree-like view. If not specified, it will use the one that is more logical between those two.
 
 # Abilities
 Adding abilities is fairly simple. Check the `mods/documentation/palladium/abilities.html` file. It will have ALL available abilities with their settings and an example in it.
