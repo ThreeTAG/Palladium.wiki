@@ -2,7 +2,7 @@ Energy Bars can be easily added to powers to indicate a power level, energy, or 
 
 
 ```json
-"energy_bar": {
+"energy_bars": {
    "energy_bar_name": {
        "max": 500,
        "auto_increase_per_tick": 1,
