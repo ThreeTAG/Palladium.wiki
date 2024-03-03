@@ -6,6 +6,7 @@ Energy Bars can be easily added to powers to indicate a power level, energy, or 
    "energy_bar_name": {
        "max": 500,
        "auto_increase_per_tick": 1,
+       "auto_increase_interval": 20,
        "color": "#fc8803"
    }
 }
@@ -14,6 +15,7 @@ Energy Bars can be easily added to powers to indicate a power level, energy, or 
 `energy_bar_name` must be a unique name of your bar so you can reference it later.  
 `max` is the maximum value of what your energy bar can hold. You can dynamically change this with a command if you desire.  
 `auto_increase_per_tick` *(optional)* can be used if your energy bar is passively charging up.  
+`auto_increase_interval` *(optional)* can be used to determine when `auto_increase_per_tick` is getting depleted (in ticks).  
 `color` *(optional)* is the color of your bar, duh.
 
 With this set up the bar will appear, in the next section you can see how you can use.
