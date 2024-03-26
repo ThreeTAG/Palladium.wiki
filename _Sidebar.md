@@ -13,6 +13,7 @@
 * [Energy Bars](Energy-Bars)
 * [Render Layers](Render-Layers)
 * [Dynamic Textures](Dynamic-Textures)
+* [Trails](Trails)
 * [Armor Renderers](Armor-Renderers)
 * [Loot Table Modifications](Loot-Table-Modifications)
 * [Custom Villager Professions](Custom-Villager-Professions)
