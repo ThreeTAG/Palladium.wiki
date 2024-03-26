@@ -1,12 +1,18 @@
 # Model Types and Model Layers
 
-Before you start, you need to know how model layers and model types work.
+Before you start, you need to know how model layers and model types work.  
+
 The "model type" defines what bones the model has. By default, a render layer will use the basic `minecraft:humanoid`
 type. This one requires all the bones a basic player (or any humanoid creature) has: `head`, `hat`, `body`, `right_arm`
-, `left_arm`, `right_leg`, `left_leg`.
+, `left_arm`, `right_leg`, `left_leg`.  
+
 This is very important when creating your own model layer! Model layers define the properties of each bone, like the cubes
-inside them, rotation, texture UV, etc.
-Inside BlockBench you need to make sure that ALL of those bones exist as folders, even if you plan to keep them empty!
+inside them, rotation, texture UV, etc.  
+
+If you just want to make a model that fits your player, it's wise to not change the model_type. You only really need to do it in extremely rare cases.
+For humanoid models, you can download [this](https://github.com/ThreeTAG/Palladium/blob/1.20/dev/docu/Humanoid_Base.bbmodel) BlockBench file if you want to model something on your own. Palladium uses the Bedrock Entity Model format, so you can just use the built-in system in BlockBench for that.  
+
+Inside BlockBench you need to make sure that ALL of the aforementioned bones exist as folders, even if you plan to keep them empty!
 
 ![Inside BlockBench](https://i.imgur.com/SMVqxSn.png)
 
@@ -14,12 +20,6 @@ Model layer files are generally located as `<Name of the layer>/<entity type>.js
 your model layer file inside your pack in a path similar to this:
 `assets/namespace/palladium/model_layers/layer_name/humanoid.json`
 This will make your model layer available as `namespace:humanoid#layer_name`.
-
-If you want to make model layers for other types of minecraft entities, you can simply import their model layer jsons
-inside BlockBench and check their bones/modify it directly. All models used in the game are exported
-to `mods/documentation/palladium/models`.
-
-You can also use this system to override the model layers of entities and change their appearance with resource packs!
 
 # Creating a Render Layer
 
