@@ -10,7 +10,7 @@ This is very important when creating your own model layer! Model layers define t
 inside them, rotation, texture UV, etc.  
 
 If you just want to make a model that fits your player, it's wise to not change the model_type. You only really need to do it in extremely rare cases.
-For humanoid models, you can download [this](https://github.com/ThreeTAG/Palladium/blob/1.20/dev/docu/Humanoid_Base.bbmodel) BlockBench file if you want to model something on your own. Palladium uses the Bedrock Entity Model format, so you can just use the built-in system in BlockBench for that.  
+For humanoid models, you can download [this](https://drive.google.com/uc?export=download&id=1-OpsTX7qKUv_zy03n5iCLDuVi9fz4JgG) BlockBench file if you want to model something on your own. Palladium uses the Bedrock Entity Model format, so you can just use the built-in system in BlockBench for that.  
 
 Inside BlockBench you need to make sure that ALL of the aforementioned bones exist as folders, even if you plan to keep them empty!
 
