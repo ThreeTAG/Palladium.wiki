@@ -40,3 +40,49 @@ There is also a condition which you can add to make sure the energy bar has enou
    }
 }
 ```
+
+
+# Syncing with Scoreboards
+In some cases it might be useful to sync the value of the energy bar to reflect the current score of a player. You can easily do that in the energy bar itself:
+```json
+"energy_bars": {
+  "test": {
+    "color": "#ffffff",
+    "synced_value": {
+      "type": "score",
+      "objective": "objective_name",
+      "fallback": 0
+    }
+  }
+}
+```
+`fallback` would be the value that is used if the objective/score can't be found.  
+You can also do the same for the max_value:
+```json
+"energy_bars": {
+  "test": {
+    "color": "#ffffff",
+    "max_value": {
+      "type": "score",
+      "objective": "objective_name",
+      "fallback": 0
+    }
+  }
+}
+```
+Both are combineable of course.
+
+
+You can do the same with Palladium Properties aswell, if you have set them up using KubeJS:
+```json
+"energy_bars": {
+  "test": {
+    "color": "#ffffff",
+    "synced_value": {
+      "type": "palladium_property",
+      "property": "your_property_name",
+      "fallback": 0
+    }
+  }
+}
+```
