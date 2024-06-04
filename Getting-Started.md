@@ -15,6 +15,8 @@ Using addon packs you can create global data & resource packs that will apply to
 
 
 # Pack Setup
+To auto-generate your basic pack structure, you can use [this](https://squirrelcontrol.threetag.net/template-generator) generator. It will cover the pack.mcmeta and all necessary folders.
+
 Create a folder (or zip file) in your `addonpacks` folder. The first thing you will need to add is a `pack.mcmeta` file inside it, structured like this:
 
 ```json
