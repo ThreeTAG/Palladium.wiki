@@ -12,6 +12,7 @@
 * [Assigning Powers to Items](Assigning-Powers-to-Items)
 * [Energy Bars](Energy-Bars)
 * [Render Layers](Render-Layers)
+* [Special Render Layer Types](Special-Render-Layer-Types)
 * [Dynamic Textures](Dynamic-Textures)
 * [Trails](Trails)
 * [Armor Renderers](Armor-Renderers)
