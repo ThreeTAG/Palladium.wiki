@@ -19,7 +19,7 @@ To get started create a render layer like this:
 
 
 # Adding animations
-You can also make use of GeckoLib's animation system to animate certain new added parts of your model. If you want to add a looping one, you have to define an animation controller like in the example below. The "animation" part here is what defines what animation will be started with. If your animation is set to loop, this will of course loop forever. `transition_tick_time` is optional, but it defines the transition time (in ticks) between animations (in case you have set it up to having multiple using triggers, like in the next step).
+You can also make use of GeckoLib's animation system to animate certain new added parts of your model. If you want to add a looping one, you have to define an animation controller like in the example below. The "animation" part here is what defines what animation will be started with. If your animation is set to loop, this will of course loop forever. `transition_tick_time` is required, it defines the transition time (in ticks) between animations (in case you have set it up to having multiple using triggers, like in the next step).
 ```json
 {
   "type": "geckolib:default",
